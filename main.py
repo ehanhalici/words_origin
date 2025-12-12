@@ -1,3 +1,4 @@
+import sys
 import inflex_helper
 from database.wikitionary_repository import WordRepository
 from wiktionaryparser import WiktionaryParser
@@ -5,10 +6,10 @@ from morphem import Morph
 from utils.json_utils import json_dumps
 
 
-searched_word = "befriend"
 
 
-def main():
+
+def main(searched_word):
     inflex_res = inflex_helper.get_converting(searched_word)
     print("inflex_res: ", inflex_res)
     m = Morph()
@@ -25,4 +26,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) != 2:
+        print("Usage : python3 main.py searched_word")
+        exit(1)
+    searched_word = str(sys.argv[1])
+    main(searched_word)
